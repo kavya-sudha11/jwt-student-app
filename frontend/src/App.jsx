@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./App.css";
  
-const API = "https://jwt-student-backend-769c.onrender.com/api";
+const API = "https://jwt-student-app-riwg.onrender.com/api";
 function App() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
