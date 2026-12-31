@@ -1,9 +1,21 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import Swal from "sweetalert2";
 import "./App.css";
 
 const API = "https://jwt-student-app-riwg.onrender.com/api";
+
+// Safely display student details in the popup
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
 function App() {
     const [username, setUsername] = useState("");
@@ -87,10 +99,41 @@ function App() {
         } catch (error) {
 
             if (error.response?.status === 409) {
-                alert(
-                    "409 - Duplicate Student!\n\n" +
-                    "A student with the same name and course already exists."
-                );
+
+                Swal.fire({
+                    title: "Duplicate Student!",
+                    html: `
+                        <div style="text-align:center;">
+                            <p style="color:#666;">
+                                This student is already registered.
+                            </p>
+
+                            <div style="
+                                background:#f3f4f6;
+                                padding:15px;
+                                border-radius:10px;
+                                margin-top:15px;
+                                text-align:left;
+                            ">
+                                <p><b>Student Details</b></p>
+                                <p>Name: ${escapeHtml(name)}</p>
+                                <p>Course: ${escapeHtml(course)}</p>
+                            </div>
+
+                            <p style="
+                                color:#d14343;
+                                margin-top:15px;
+                            ">
+                                A student with the same name and course already exists.
+                            </p>
+                        </div>
+                    `,
+                    icon: "error",
+                    confirmButtonText: "OK, Got it!",
+                    confirmButtonColor: "#2563eb",
+                    width: "450px"
+                });
+
             } else {
                 setMessage(
                     error.response?.data?.message ||
